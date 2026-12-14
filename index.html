@@ -255,7 +255,7 @@
             overflow: hidden;
         }
 
-        /* オープニングのスロー・ズームアウト演出 */
+        /* 【エフェクト②】オープニングのスロー・ズームアウト演出 */
         @keyframes heroSlowZoom {
             0% {
                 transform: scale(1.09);
@@ -289,7 +289,7 @@
             );
         }
 
-        /* オープニング文字のソフトフォーカスフェードイン */
+        /* 【エフェクト②】オープニング文字のソフトフォーカス（ピント合わせ）フェードイン */
         @keyframes heroTextFocus {
             0% {
                 opacity: 0;
@@ -343,6 +343,7 @@
             display: inline-block;
         }
 
+        /* 「beauty salon」：上品なイタリック体 */
         .hero-sub-en {
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
@@ -354,6 +355,7 @@
             text-shadow: 0 1px 8px rgba(0,0,0,0.16);
         }
 
+        /* 「BISCCO.」：看板と同じモダンなサンセリフ体＆広い字間 */
         .hero-catch {
             font-family: 'Montserrat', sans-serif;
             font-size: 52px;
@@ -391,7 +393,7 @@
             text-shadow: 0 1px 8px rgba(0,0,0,0.18);
         }
 
-        /* スクロール時のふんわりフェードイン共通クラス */
+        /* 【エフェクト①】スクロール時のふんわりフェードイン共通クラス */
         .fade-in-up {
             opacity: 0;
             transform: translateY(20px);
@@ -450,7 +452,6 @@
             margin-bottom: 12px;
             font-size: 14px;
             letter-spacing: 0.06em;
-            gap: 12px;
         }
 
         /* メニュー下の小さめ補足テキスト用 */
@@ -480,7 +481,6 @@
             font-variant-numeric: lining-nums;
             display: inline-flex;
             align-items: center;
-            flex-shrink: 0;
         }
 
         /* 「〜」の位置を数字の真横にピタッと揃える微調整クラス */
@@ -518,6 +518,7 @@
             align-items: stretch;
         }
 
+        /* プライベートヒーリングスペース紹介カード */
         .salon-card {
             width: 100%;
             background-color: rgba(255, 255, 255, 0.1);
@@ -561,6 +562,7 @@
             line-height: 1.55;
         }
 
+        /* 写真本来の横長画角（3:2）を活かし、アップにならず引きで見せる枠設定 */
         .salon-photo-box {
             width: 100%;
             aspect-ratio: 3 / 2;
@@ -574,6 +576,7 @@
             justify-content: center;
         }
 
+        /* 【エフェクト③】外観・店内写真のホバー・シネマズーム */
         .salon-photo-box img {
             width: 100%;
             height: 100%;
@@ -692,6 +695,7 @@
             .salon-gallery {
                 grid-template-columns: 1fr 1fr;
             }
+            /* PC表示時もテキストカードと写真枠の3:2比率を揃えて高さをピタッと一致させる */
             .salon-card {
                 aspect-ratio: 3 / 2;
             }
@@ -722,7 +726,7 @@
 
         <div class="header-actions">
             <a href="tel:090-6831-0625" class="btn-reserve">ONLINE / TEL RESERVE</a>
-            <!-- ヘッダーのワンクリックInstagramアイコン -->
+            <!-- ① ヘッダーのワンクリックInstagramアイコン -->
             <a href="https://www.instagram.com/biscco.5?dlrf=MTVpaWJsZmxkc3kybQ==" target="_blank" rel="noopener" class="header-insta" aria-label="Instagramを開く">
                 <svg viewBox="0 0 24 24">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -751,6 +755,7 @@
 
     <!-- 1. Home & Concept -->
     <div class="section-wrapper hero-concept" id="home">
+        <!-- 背景写真レイヤー（スロー・ズームアウト付き） -->
         <div class="hero-bg-media">
             <img src="IMG_2576.jpg" alt="" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='IMG_2576.JPG';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='concept-bg.jpg';}else{this.style.display='none';}">
         </div>
@@ -770,14 +775,131 @@
         </section>
     </div>
 
-    <!-- 2. Menu（Googleスプレッドシートと自動連携して描画されるエリア） -->
+    <!-- 2. Menu -->
     <div class="section-wrapper menu-wrap" id="menu">
         <div class="side-title dark-text">Menu</div>
         <section>
             <h2 class="menu-script-header fade-in-up">Menu</h2>
 
-            <!-- ここにスプレッドシート（または初期データ）から自動生成されたメニューが入ります -->
-            <div class="menu-grid" id="dynamicMenuGrid"></div>
+            <div class="menu-grid">
+                <div class="menu-category fade-in-up">
+                    <h3>Cut</h3>
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <span>カット（シャンプー・ブロー込み）</span>
+                            <span class="menu-price">¥3,300</span>
+                        </li>
+                        <li class="menu-item">
+                            <span>学生カット</span>
+                            <span class="menu-price">¥2,500</span>
+                        </li>
+                        <li class="menu-item">
+                            <span>キッズカット（未就学児）</span>
+                            <span class="menu-price">¥2,200</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="menu-category fade-in-up">
+                    <h3>Color</h3>
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <span>フルカラー</span>
+                            <span class="menu-price">¥4,400<span class="tilde">〜</span></span>
+                        </li>
+                        <li class="menu-item">
+                            <span>リタッチカラー</span>
+                            <span class="menu-price">¥3,500</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="menu-category fade-in-up">
+                    <h3>Perm</h3>
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <span>パーマ</span>
+                            <span class="menu-price">¥5,500<span class="tilde">〜</span></span>
+                        </li>
+                        <li class="menu-item">
+                            <span>縮毛矯正</span>
+                            <span class="menu-price">¥12,100</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="menu-category fade-in-up">
+                    <h3>Treatment</h3>
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <span>トリートメント</span>
+                            <span class="menu-price">¥1,100<span class="tilde">〜</span></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Hair make の欄 -->
+                <div class="menu-category fade-in-up">
+                    <h3>Hair make</h3>
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <span>ヘアセット</span>
+                            <span class="menu-price">¥3,850</span>
+                        </li>
+                        <li class="menu-item">
+                            <span>メイク</span>
+                            <span class="menu-price">¥3,500</span>
+                        </li>
+                        <li class="menu-item">
+                            <span>キッズヘアセット</span>
+                            <span class="menu-price">¥3,300<span class="tilde">〜</span></span>
+                        </li>
+                        <li class="menu-item">
+                            <span>キッズヘアメイク</span>
+                            <span class="menu-price">¥5,500<span class="tilde">〜</span></span>
+                        </li>
+                        <li class="menu-item">
+                            <span>メイクレッスン</span>
+                            <span class="menu-price">¥3,000</span>
+                        </li>
+                        <li class="menu-item">
+                            <span>成人式（ヘアメイク着付け）</span>
+                            <span class="menu-price">¥28,000</span>
+                        </li>
+                        <li class="menu-item">
+                            <span>七五三、七草もお受けしております。</span>
+                            <span></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Esthetic の欄 -->
+                <div class="menu-category fade-in-up">
+                    <h3>Esthetic</h3>
+                    <ul class="menu-list">
+                        <li class="menu-item">
+                            <span>リフトアップフェイシャル 60分</span>
+                            <span class="menu-price">¥5,000</span>
+                        </li>
+                        <li class="menu-sub-desc">
+                            クレンジング・洗顔・HEAT・Clean拭き取り・ビタミンC導入・糸リフト美容パック・保湿
+                        </li>
+                        <li class="menu-option-title">オプション</li>
+                        <li class="menu-item">
+                            <span>SAIBOマスク</span>
+                            <span class="menu-price">¥500</span>
+                        </li>
+                        <li class="menu-item">
+                            <span>白玉注射美容液導入</span>
+                            <span class="menu-price">¥600</span>
+                        </li>
+                        <li class="menu-item">
+                            <span>プラセンタパック</span>
+                            <span class="menu-price">¥600</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
 
             <div class="menu-feature-tags fade-in-up">
                 Cut / Color / Perm / Straight / Treatment / Set / Facial Esthetic
@@ -883,6 +1005,7 @@
                     </li>
                 </ul>
 
+                <!-- ③ サロン情報のワンクリックボタン群 -->
                 <div class="btn-group">
                     <a href="tel:090-6831-0625" class="btn-action">📞 お電話でのご予約はこちら</a>
                     <a href="https://www.instagram.com/biscco.5?dlrf=MTVpaWJsZmxkc3kybQ==" target="_blank" rel="noopener" class="btn-action">
@@ -910,188 +1033,9 @@
             drawer.classList.toggle('active');
         }
 
-        // Googleスプレッドシートの「ウェブに公開（CSV）」URL
-        const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSBUoG9DOTMi59rvyZxf30cp-2pv_SSMBfURiMCHthE34RprsBh67lB5JyXGn7koKtcZgjmmAMdONxP/pub?gid=1428770472&single=true&output=csv';
-
-        // 初期表示＆バックアップ用のメニューデータ
-        const FALLBACK_MENU_DATA = [
-            { category: 'Cut', type: 'item', name: 'カット（シャンプー・ブロー込み）', price: '¥3,300', tilde: '', note: '' },
-            { category: 'Cut', type: 'item', name: '学生カット', price: '¥2,500', tilde: '', note: '' },
-            { category: 'Cut', type: 'item', name: 'キッズカット（未就学児）', price: '¥2,200', tilde: '', note: '' },
-            { category: 'Color', type: 'item', name: 'フルカラー', price: '¥4,400', tilde: '○', note: '' },
-            { category: 'Color', type: 'item', name: 'リタッチカラー', price: '¥3,500', tilde: '', note: '' },
-            { category: 'Perm', type: 'item', name: 'パーマ', price: '¥5,500', tilde: '○', note: '' },
-            { category: 'Perm', type: 'item', name: '縮毛矯正', price: '¥12,100', tilde: '', note: '' },
-            { category: 'Treatment', type: 'item', name: 'トリートメント', price: '¥1,100', tilde: '○', note: '' },
-            { category: 'Hair make', type: 'item', name: 'ヘアセット', price: '¥3,850', tilde: '', note: '' },
-            { category: 'Hair make', type: 'item', name: 'メイク', price: '¥3,500', tilde: '', note: '' },
-            { category: 'Hair make', type: 'item', name: 'キッズヘアセット', price: '¥3,300', tilde: '○', note: '' },
-            { category: 'Hair make', type: 'item', name: 'キッズヘアメイク', price: '¥5,500', tilde: '○', note: '' },
-            { category: 'Hair make', type: 'item', name: 'メイクレッスン', price: '¥3,000', tilde: '', note: '' },
-            { category: 'Hair make', type: 'item', name: '成人式（ヘアメイク着付け）', price: '¥28,000', tilde: '', note: '' },
-            { category: 'Hair make', type: 'text', name: '七五三、七草もお受けしております。', price: '', tilde: '', note: '' },
-            { category: 'Esthetic', type: 'item', name: 'リフトアップフェイシャル 60分', price: '¥5,000', tilde: '', note: 'クレンジング・洗顔・HEAT・Clean拭き取り・ビタミンC導入・糸リフト美容パック・保湿' },
-            { category: 'Esthetic', type: 'option_title', name: 'オプション', price: '', tilde: '', note: '' },
-            { category: 'Esthetic', type: 'item', name: 'SAIBOマスク', price: '¥500', tilde: '', note: '' },
-            { category: 'Esthetic', type: 'item', name: '白玉注射美容液導入', price: '¥600', tilde: '', note: '' },
-            { category: 'Esthetic', type: 'item', name: 'プラセンタパック', price: '¥600', tilde: '', note: '' }
-        ];
-
-        // CSV文字列を安全にパースする関数
-        function parseCSV(csvText) {
-            const rows = [];
-            let currentRow = [];
-            let currentVal = '';
-            let inQuotes = false;
-
-            for (let i = 0; i < csvText.length; i++) {
-                const char = csvText[i];
-                const nextChar = csvText[i + 1];
-
-                if (inQuotes) {
-                    if (char === '"' && nextChar === '"') {
-                        currentVal += '"';
-                        i++;
-                    } else if (char === '"') {
-                        inQuotes = false;
-                    } else {
-                        currentVal += char;
-                    }
-                } else {
-                    if (char === '"') {
-                        inQuotes = true;
-                    } else if (char === ',') {
-                        currentRow.push(currentVal.trim());
-                        currentVal = '';
-                    } else if (char === '\r' && nextChar === '\n') {
-                        currentRow.push(currentVal.trim());
-                        rows.push(currentRow);
-                        currentRow = [];
-                        currentVal = '';
-                        i++;
-                    } else if (char === '\n' || char === '\r') {
-                        currentRow.push(currentVal.trim());
-                        rows.push(currentRow);
-                        currentRow = [];
-                        currentVal = '';
-                    } else {
-                        currentVal += char;
-                    }
-                }
-            }
-            if (currentVal !== '' || currentRow.length > 0) {
-                currentRow.push(currentVal.trim());
-                rows.push(currentRow);
-            }
-
-            if (rows.length < 2) return [];
-
-            const headers = rows[0].map(h => h.toLowerCase());
-            const catIdx = headers.indexOf('category');
-            const typeIdx = headers.indexOf('type');
-            const nameIdx = headers.indexOf('name');
-            const priceIdx = headers.indexOf('price');
-            const tildeIdx = headers.indexOf('tilde');
-            const noteIdx = headers.indexOf('note');
-
-            return rows.slice(1)
-                .filter(r => r[catIdx] && r[nameIdx])
-                .map(r => ({
-                    category: r[catIdx] || '',
-                    type: (r[typeIdx] || 'item').toLowerCase(),
-                    name: r[nameIdx] || '',
-                    price: r[priceIdx] || '',
-                    tilde: r[tildeIdx] || '',
-                    note: r[noteIdx] || ''
-                }));
-        }
-
-        // メニューデータからHTMLを生成して表示する関数
-        function renderMenu(items, observer) {
-            const grid = document.getElementById('dynamicMenuGrid');
-            if (!grid) return;
-
-            // カテゴリーの登場順を保ってグループ化
-            const categoryOrder = [];
-            const grouped = {};
-
-            items.forEach(item => {
-                if (!grouped[item.category]) {
-                    grouped[item.category] = [];
-                    categoryOrder.push(item.category);
-                }
-                grouped[item.category].push(item);
-            });
-
-            grid.innerHTML = '';
-
-            categoryOrder.forEach(catName => {
-                const catDiv = document.createElement('div');
-                catDiv.className = 'menu-category fade-in-up';
-
-                const h3 = document.createElement('h3');
-                h3.textContent = catName;
-                catDiv.appendChild(h3);
-
-                const ul = document.createElement('ul');
-                ul.className = 'menu-list';
-
-                grouped[catName].forEach(row => {
-                    if (row.type === 'option_title') {
-                        const optLi = document.createElement('li');
-                        optLi.className = 'menu-option-title';
-                        optLi.textContent = row.name;
-                        ul.appendChild(optLi);
-                    } else if (row.type === 'text') {
-                        const txtLi = document.createElement('li');
-                        txtLi.className = 'menu-item';
-                        const spanName = document.createElement('span');
-                        spanName.textContent = row.name;
-                        const spanEmpty = document.createElement('span');
-                        txtLi.appendChild(spanName);
-                        txtLi.appendChild(spanEmpty);
-                        ul.appendChild(txtLi);
-                    } else {
-                        const li = document.createElement('li');
-                        li.className = 'menu-item';
-
-                        const spanName = document.createElement('span');
-                        spanName.textContent = row.name;
-                        li.appendChild(spanName);
-
-                        if (row.price) {
-                            const spanPrice = document.createElement('span');
-                            spanPrice.className = 'menu-price';
-                            spanPrice.textContent = row.price;
-
-                            const hasTilde = row.tilde && row.tilde !== '0' && row.tilde.toLowerCase() !== 'false' && row.tilde !== 'なし';
-                            if (hasTilde) {
-                                const tildeSpan = document.createElement('span');
-                                tildeSpan.className = 'tilde';
-                                tildeSpan.textContent = '〜';
-                                spanPrice.appendChild(tildeSpan);
-                            }
-                            li.appendChild(spanPrice);
-                        }
-                        ul.appendChild(li);
-
-                        if (row.note) {
-                            const noteLi = document.createElement('li');
-                            noteLi.className = 'menu-sub-desc';
-                            noteLi.textContent = row.note;
-                            ul.appendChild(noteLi);
-                        }
-                    }
-                });
-
-                catDiv.appendChild(ul);
-                grid.appendChild(catDiv);
-                if (observer) observer.observe(catDiv);
-            });
-        }
-
-        // 初期化とフェードイン監視
-        document.addEventListener('DOMContentLoaded', async () => {
+        // スクロール時のふんわりフェードイン検知
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeElements = document.querySelectorAll('.fade-in-up');
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -1105,27 +1049,7 @@
                 threshold: 0.12
             });
 
-            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
-
-            // まず初期データを即座に描画
-            renderMenu(FALLBACK_MENU_DATA, observer);
-
-            // スプレッドシートURLが設定されていれば最新データを取得して上書き
-            if (SHEET_CSV_URL && SHEET_CSV_URL.startsWith('http')) {
-                try {
-                    const cacheBustUrl = SHEET_CSV_URL + (SHEET_CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
-                    const res = await fetch(cacheBustUrl);
-                    if (res.ok) {
-                        const csvText = await res.text();
-                        const parsed = parseCSV(csvText);
-                        if (parsed.length > 0) {
-                            renderMenu(parsed, observer);
-                        }
-                    }
-                } catch (e) {
-                    console.warn('スプレッドシートの読み込みをスキップしました:', e);
-                }
-            }
+            fadeElements.forEach(el => observer.observe(el));
         });
     </script>
 </body>
